@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color tokens: espresso / cream / amber editorial palette ---- */
+  --color-cream: #f1e9d8;
+  --color-cream-soft: #f8f3e7;
+  --color-cream-line: #e2d5b8;
+
+  --color-espresso-950: #1c1109;
+  --color-espresso-900: #2b1b12;
+  --color-espresso-700: #4a3122;
+  --color-espresso-500: #6b4a34;
+  --color-espresso-300: #9c7f66;
+
+  --color-amber-600: #a5720f;
+  --color-amber-500: #c08829;
+  --color-amber-400: #d6a54a;
+  --color-amber-300: #e3b564;
+  --color-amber-100: #f3e2bd;
+
+  --color-rust-600: #8a3a22;
+  --color-rust-500: #a1472b;
+  --color-rust-100: #f0d9cd;
+
+  --color-olive-600: #576f2f;
+  --color-olive-500: #6e8b3d;
+  --color-olive-100: #e2e8cd;
+
+  /* ---- Type tokens ---- */
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade: fade 0.4s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(212, 165, 74, 0.09), transparent 22rem),
+    radial-gradient(circle at 88% 18%, rgba(138, 58, 34, 0.055), transparent 20rem),
+    var(--color-cream);
+  color: var(--color-espresso-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-amber-300);
+  color: var(--color-espresso-950);
+}
+
+/* Thin editorial scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-espresso-300) transparent;
+}
+*::-webkit-scrollbar { height: 6px; width: 6px; }
+*::-webkit-scrollbar-thumb { background: var(--color-espresso-300); border-radius: 999px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Visible keyboard focus, kept consistent across the app */
+:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Signature element: perforated "order slip" review ticket ---- */
+.ticket {
+  position: relative;
+  background: var(--color-cream-soft);
+  border: 1px solid var(--color-cream-line);
+}
+.ticket::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 0;
+  border-top: 2px dashed var(--color-cream-line);
+}
+.ticket-notch {
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-cream-line);
+}
+
+.paper-grain {
+  background-image: radial-gradient(var(--color-espresso-900) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Cafelino Manager",
+      "url": "http://127.0.0.1:5174/manager.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Cafelino services"
+    },
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Cafelino Customer",
+      "url": "http://127.0.0.1:5173/",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Cafelino services"
+    }
+  ]
+}

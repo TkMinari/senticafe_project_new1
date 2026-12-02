@@ -1,0 +1,34 @@
+{
+  "name": "cafelino",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,customer,manager \"npm:api\" \"npm:dev:customer\" \"npm:dev:manager\"",
+    "api": "node server/index.js",
+    "dev:customer": "vite --config vite.customer.config.js --host 0.0.0.0 --port 5173 --strictPort",
+    "dev:manager": "vite --config vite.manager.config.js --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "npm run build:customer && npm run build:manager",
+    "build:customer": "vite build --config vite.customer.config.js",
+    "build:manager": "vite build --config vite.manager.config.js",
+    "test:api": "node --test server/reviews.test.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^10.0.7",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.4.4"
+  }
+}
