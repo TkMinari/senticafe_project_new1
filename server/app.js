@@ -229,7 +229,12 @@ export function createApi(store, {
       .filter(Boolean),
   );
   const requireManagerOrigin = (request, response, next) => {
-    if (!allowedManagerOrigins.has(request.get('origin'))) {
+    const origin = request.get('origin');
+    const forwardedProtocol = request.get('x-forwarded-proto') || request.protocol;
+    const currentOrigin = origin && request.get('host')
+      ? `${forwardedProtocol}://${request.get('host')}`
+      : '';
+    if (!allowedManagerOrigins.has(origin) && origin !== currentOrigin) {
       response.status(403).json({ error: 'Manager access is available from the manager dashboard only.' });
       return;
     }

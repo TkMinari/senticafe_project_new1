@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist/customer",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/manager.html", "destination": "/manager.html" },
+    { "source": "/((?!assets/|manager.html).*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "runtime": "nodejs22.x",
+      "maxDuration": 30
+    }
+  }
+}

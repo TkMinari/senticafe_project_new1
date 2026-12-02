@@ -14,6 +14,7 @@
     "build": "npm run build:customer && npm run build:manager",
     "build:customer": "vite build --config vite.customer.config.js",
     "build:manager": "vite build --config vite.manager.config.js",
+    "build:vercel": "npm run build:customer && npm run build:manager && node scripts/prepare-vercel.mjs",
     "test:api": "node --test server/reviews.test.js",
     "preview": "vite preview"
   },
