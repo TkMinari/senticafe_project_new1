@@ -62,7 +62,7 @@ export default function AiInsightsPanel() {
         </button>
       </div>
 
-      <div className="p-5 sm:p-6">
+      {(error || insights) && <div className="p-5 sm:p-6">
         {error && (
           <p role="alert" className="mb-4 rounded-lg border border-[var(--color-rust-500)]/40 bg-[var(--color-rust-500)]/10 px-4 py-3 text-sm text-[var(--color-rust-100)]">
             {error}
@@ -116,12 +116,8 @@ export default function AiInsightsPanel() {
               </p>
             )}
           </div>
-        ) : (
-          <p className="text-sm leading-relaxed text-[var(--color-cream)]/65">
-            Generate Gemini insights when configured, or use built-in local analysis without an API key.
-          </p>
-        )}
-      </div>
+        ) : null}
+      </div>}
     </section>
   );
 }
