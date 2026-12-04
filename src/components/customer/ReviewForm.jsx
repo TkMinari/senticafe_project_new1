@@ -92,7 +92,7 @@ export default function ReviewForm({ itemId, onSubmit }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={3}
-            placeholder="Paano ang lasa o quality ng product?"
+            placeholder=""
             maxLength={500}
             className="w-full resize-none rounded-lg border border-[var(--color-cream-line)] bg-white/70 px-3 py-2.5 text-sm leading-relaxed text-[var(--color-espresso-900)] outline-none placeholder:text-[var(--color-espresso-300)] focus:border-[var(--color-amber-500)] focus:ring-2 focus:ring-[var(--color-amber-100)]"
           />
@@ -106,7 +106,7 @@ export default function ReviewForm({ itemId, onSubmit }) {
             value={serviceText}
             onChange={(e) => setServiceText(e.target.value)}
             rows={3}
-            placeholder="Paano ang service, speed, at hospitality?"
+            placeholder=""
             maxLength={500}
             className="w-full resize-none rounded-lg border border-[var(--color-cream-line)] bg-white/70 px-3 py-2.5 text-sm leading-relaxed text-[var(--color-espresso-900)] outline-none placeholder:text-[var(--color-espresso-300)] focus:border-[var(--color-amber-500)] focus:ring-2 focus:ring-[var(--color-amber-100)]"
           />
