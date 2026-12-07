@@ -177,9 +177,7 @@ export default function Header() {
                   alt="QR code linking to the Cafelino website"
                   className="mx-auto h-64 w-64 rounded-lg border border-[var(--color-cream-line)] bg-white p-2"
                 />
-                <p className="mt-3 break-all font-[var(--font-mono)] text-xs text-[var(--color-espresso-500)]">
-                  {customerUrl}
-                </p>
+                
                 <button
                   type="button"
                   onClick={downloadQrCode}
